@@ -47,12 +47,12 @@ export function initHero() {
   const sats = $$('.sat', shot), phone = $('.phone', shot), ring = $('[data-ring]', shot);
   const intro = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.05 });
   intro.from('.hero .kicker', { y: 14, opacity: 0, scale: 0.96, duration: 0.9 })
-    .from('.hero h1 .ln > span', { yPercent: 110, duration: 1.2, stagger: 0.09 }, '-=0.75')
+    .from(matchMedia('(max-width: 899px)').matches ? '.hero h1' : '.hero h1 .ln > span', matchMedia('(max-width: 899px)').matches ? { y: 22, opacity: 0, duration: 1.1 } : { yPercent: 110, duration: 1.2, stagger: 0.09 }, '-=0.75')
     .from('.hero .h-in:not(.kicker)', { y: 18, opacity: 0, duration: 0.9, stagger: 0.07 }, '-=0.95')
     .from('.h-halo', { opacity: 0, scale: 0.9, duration: 2.2, ease: 'power2.out' }, 0)
     .from(shot, { y: 80, opacity: 0, filter: 'blur(14px)', duration: 1.5, clearProps: 'filter' }, '-=0.85')
     .from(sats, { opacity: 0, scale: 0.7, y: 26, duration: 1.1, stagger: 0.14, ease: 'back.out(1.8)' }, '-=0.9');
-  if (phone) intro.from(phone, { x: 70, opacity: 0, rotate: 6, duration: 1.3 }, '<0.1');
+  if (phone) intro.from(phone, { y: 90, opacity: 0, duration: 1.4 }, '-=1.0');
   if (ring) intro.fromTo(ring, { strokeDashoffset: 113.1 }, { strokeDashoffset: 66.7, duration: 1.6, ease: 'power3.out' }, '<0.3');
 
   // la capture se redresse en défilant

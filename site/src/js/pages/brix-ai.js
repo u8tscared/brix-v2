@@ -1,11 +1,11 @@
-/* Page Brix AI MCP : en-tête Halo, démo de conversation (partagée avec la page IA),
+/* Page le connecteur Brix AI : en-tête Halo, démo de conversation (partagée avec la page IA),
    grille des outils du serveur MCP, onglets par assistant, FAQ. */
 import { boot, $, ic, esc } from '../core.js';
 import { faq, pageHero, radios } from '../subpage.js';
 import { initMcp } from '../ia/mcp.js';
 import { copyDemo } from '../ia/bob.js';
 
-/* Outils du serveur Brix AI MCP, noms figés par le fil app (18/11/2026).
+/* Outils du serveur le connecteur Brix AI, noms figés par le fil app (18/11/2026).
    Lecture : 20 outils (search et fetch cités à part). Actions : 6, en mode « Lecture et actions » seulement. */
 const TOOLS = [
   { id: 'lire_entreprise', icon: 'building-2', tone: 'v', t: 'Votre entreprise', q: 'Où j’en suis aujourd’hui ?' },
@@ -38,7 +38,7 @@ const ASSISTANTS = [
   { id: 'chatgpt', name: 'ChatGPT', note: 'Sur ordinateur, avec une offre payante et le mode développeur activé.', steps: ['Dans les réglages, activez le mode développeur.', 'Créez un connecteur, nommez-le Brix et collez l’adresse.', 'Brix s’ouvre : connectez-vous avec le compte gérant, choisissez le mode, puis Autoriser.'] },
   { id: 'lechat', name: 'Le Chat', note: 'L’assistant de Mistral AI.', steps: ['Ouvrez les connecteurs de Le Chat.', 'Ajoutez un connecteur MCP personnalisé et collez l’adresse.', 'Brix s’ouvre : connectez-vous avec le compte gérant, choisissez le mode, puis Autoriser.'] },
   { id: 'autres', name: 'Perplexity, Grok, Copilot', note: 'Perplexity, Grok et Copilot Studio acceptent aussi les connecteurs MCP.', steps: ['Ouvrez la rubrique des connecteurs ou des outils MCP de l’assistant.', 'Ajoutez un serveur MCP distant et collez l’adresse.', 'Brix s’ouvre : connectez-vous avec le compte gérant, choisissez le mode, puis Autoriser.'] },
-  { id: 'dev', name: 'Développeurs', note: 'Claude Code, Cursor, VS Code, Gemini CLI et Windsurf.', steps: ['Ajoutez un serveur MCP distant avec l’adresse Brix.', 'Au premier appel, Brix s’ouvre dans le navigateur : autorisez.', 'Pour n8n ou un script, créez plutôt un jeton dans Bob › Brix AI MCP, rubrique Avancé.'] },
+  { id: 'dev', name: 'Développeurs', note: 'Claude Code, Cursor, VS Code, Gemini CLI et Windsurf.', steps: ['Ajoutez un serveur MCP distant avec l’adresse Brix.', 'Au premier appel, Brix s’ouvre dans le navigateur : autorisez.', 'Pour n8n ou un script, créez plutôt un jeton dans Brix AI › Connecter une IA, rubrique Avancé.'] },
 ];
 
 function tools() {
