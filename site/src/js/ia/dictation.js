@@ -1,4 +1,4 @@
-/* Dictée dans une autre langue : le micro enregistre, la phrase s'écrit, Bob traduit,
+/* Dictée dans une autre langue : le micro enregistre, la phrase s'écrit, Brix AI traduit,
    les lignes du devis tombent en français et le total se compte. */
 import { gsap, reduce, $, $$, fmt } from '../core.js';
 import { wait, onView, radios } from '../subpage.js';
@@ -19,7 +19,7 @@ export function initDictation() {
   wave.innerHTML = Array.from({ length: 34 }, (_, i) => `<i style="--h:${(0.35 + Math.abs(Math.sin(i * 1.7)) * 0.65).toFixed(2)};animation-delay:${((i * 0.071) % 0.9).toFixed(2)}s"></i>`).join('');
   let run = 0, lang = 'pt', picked = false, auto = false, clock;
 
-  const describe = (l) => { sr.textContent = `Démonstration : un artisan dicte en ${l.name} « ${l.text} ». Bob produit un devis en français : dépose de l’ancienne faïence, 12 m², 216 € ; carrelage grès 60 × 60 fourni posé, 12 m², 888 € ; remplacement des WC, 420 € ; total 1 524 € HT.`; };
+  const describe = (l) => { sr.textContent = `Démonstration : un artisan dicte en ${l.name} « ${l.text} ». Brix AI produit un devis en français : dépose de l’ancienne faïence, 12 m², 216 € ; carrelage grès 60 × 60 fourni posé, 12 m², 888 € ; remplacement des WC, 420 € ; total 1 524 € HT.`; };
   const money = (v) => `${fmt(v, 2)} €`;
   const movePill = () => { const b = $('[aria-checked="true"]', seg); if (!b) return; pill.style.width = `${b.offsetWidth}px`; pill.style.transform = `translateX(${b.offsetLeft}px)`; };
 

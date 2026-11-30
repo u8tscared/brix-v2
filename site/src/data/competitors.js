@@ -19,8 +19,8 @@ export const MATRIX = [
   { f: 'Stocks', v: ['n', 'n', 'n', 'y', 'y', 'p', 'n', 'n'], brix: 'y' },
   { f: 'Appli mobile complète', v: ['y', 'y', 'p', 'p', 'p', 'y', 'p', 'p'], brix: 'y', key: true },
   { f: 'Devis IA (voix, photo)', v: ['y', null, 'n', null, null, null, null, 'n'], brix: 'y', note: 'voix, photo, vidéo', key: true },
-  { f: 'Assistant IA qui agit', v: ['n', 'n', 'n', 'n', 'n', 'n', 'n', 'n'], brix: 'y', note: 'Bob', key: true },
-  { f: 'Connecteur Claude et ChatGPT (MCP)', v: ['n', 'n', 'n', 'n', 'n', 'n', 'n', null], brix: 'y', note: 'Brix AI MCP', key: true },
+  { f: 'Assistant IA qui agit', v: ['n', 'n', 'n', 'n', 'n', 'n', 'n', 'n'], brix: 'y', note: 'Brix AI', key: true },
+  { f: 'Connecteur Claude et ChatGPT (MCP)', v: ['n', 'n', 'n', 'n', 'n', 'n', 'n', null], brix: 'y', note: 'Connecteur Brix AI', key: true },
   { f: 'Site vitrine, avis et réseaux', v: ['n', 'n', 'n', 'n', 'n', 'n', 'n', 'n'], brix: 'y', key: true },
   { f: 'Réglage automatique par métier et taille', v: ['p', 'n', 'n', 'p', 'p', 'p', 'p', 'n'], brix: 'y', key: true },
 ];

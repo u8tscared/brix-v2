@@ -1,4 +1,4 @@
-/* Brix AI MCP : on choisit une question, elle se tape, l'assistant appelle l'outil Brix
+/* Connecteur Brix AI : on choisit une question, elle se tape, l'assistant appelle l'outil Brix
    (lecture), le résultat revient, puis la réponse s'écrit avec les vrais chiffres. */
 import { gsap, reduce, $, $$, ic } from '../core.js';
 import { wait, onView } from '../subpage.js';
@@ -9,7 +9,7 @@ const QUESTIONS = [
     tool: 'brix · lister_impayes', res: '3 factures',
     a: 'Trois factures sont en attente, pour 6 820 € au total :',
     t: [['M. Garnier · F-0312', '2 340 €'], ['Mme Lefèvre · F-0315', '3 500 €'], ['SCI Les Tilleuls · F-0309', '980 €']],
-    end: 'La plus ancienne date de 41 jours. Vous voulez que Bob prépare une relance ?',
+    end: 'La plus ancienne date de 41 jours. Vous voulez que Brix AI prépare une relance ?',
   },
   {
     q: 'Quel chantier m’a le moins rapporté cette année ?',

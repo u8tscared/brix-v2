@@ -1,7 +1,7 @@
 /*
  * Référentiel des fonctionnalités affichées sur le site.
  * Aligné sur les départements de l'app (onboarding + menu) : Vendre, Facturer et encaisser,
- * Chantiers, Équipe, Achats, Bob, Outils métier, Visibilité.
+ * Chantiers, Équipe, Achats, Brix AI, Outils métier, Visibilité.
  *
  * plan : offre minimale qui inclut la fonction ('start' | 'pro' | 'equipe' | 'entreprise')
  * tag  : 'new' (nouveau dans Brix V2) | 'only' (introuvable chez les concurrents audités) | 'soon' (en préparation)
@@ -24,8 +24,8 @@ export const DEPARTMENTS = [
     accent: 'signé avant de repartir.',
     pitch: 'De la première demande au bon pour accord. Brix capte vos demandes, écrit vos devis à la voix et les fait signer sur place.',
     features: [
-      { name: 'Devis dicté', icon: 'mic', plan: 'start', tag: 'new', desc: 'Décrivez les travaux à voix haute, Bob écrit les lignes avec vos prix.' },
-      { name: 'Devis depuis une photo ou une vidéo', icon: 'video', plan: 'pro', tag: 'only', desc: 'Filmez la pièce 30 secondes, Bob repère les postes et propose le devis.' },
+      { name: 'Devis dicté', icon: 'mic', plan: 'start', tag: 'new', desc: 'Décrivez les travaux à voix haute, Brix AI écrit les lignes avec vos prix.' },
+      { name: 'Devis depuis une photo ou une vidéo', icon: 'video', plan: 'pro', tag: 'only', desc: 'Filmez la pièce 30 secondes, Brix AI repère les postes et propose le devis.' },
       { name: 'Bibliothèque de 50 000 ouvrages', icon: 'library', plan: 'start', desc: 'Des prix à jour par corps de métier, que vous ajustez à vos tarifs.' },
       { name: 'Signature électronique', icon: 'pen-line', plan: 'start', desc: 'Le client signe sur votre téléphone ou reçoit un lien par e-mail et SMS.' },
       { name: 'Aides à la rénovation dans le devis', icon: 'badge-euro', plan: 'pro', tag: 'only', desc: "MaPrimeRénov’ et CEE calculées : le client voit tout de suite son reste à charge." },
@@ -69,7 +69,7 @@ export const DEPARTMENTS = [
       { name: 'Rentabilité en direct', icon: 'trending-up', plan: 'pro', desc: 'Heures, achats et sous-traitance mis à jour : la marge réelle, pas une estimation.' },
       { name: 'Prise de cotes', icon: 'ruler', plan: 'pro', desc: 'Dessinez la pièce sur place, surfaces et linéaires passent dans le devis.' },
       { name: 'Métré par scan LiDAR', icon: 'scan-line', plan: 'pro', tag: 'only', desc: "Faites le tour de la pièce avec l’iPhone, le plan coté sort tout seul." },
-      { name: 'Métré depuis un plan PDF', icon: 'map', plan: 'pro', tag: 'new', desc: "Importez le plan de l’architecte, Bob mesure surfaces et linéaires." },
+      { name: 'Métré depuis un plan PDF', icon: 'map', plan: 'pro', tag: 'new', desc: "Importez le plan de l’architecte, Brix AI mesure surfaces et linéaires." },
       { name: 'Planning des chantiers', icon: 'calendar-range', plan: 'equipe', desc: 'Glissez les chantiers sur les équipes, chacun voit sa semaine sur son téléphone.' },
       { name: 'Photos et rapports', icon: 'camera', plan: 'start', desc: 'Photos datées et géolocalisées, rapport de fin de journée envoyé au client.' },
       { name: 'PV de réception', icon: 'clipboard-check', plan: 'pro', desc: 'Réserves photographiées, signature du client, levée de réserves suivie.' },
@@ -115,19 +115,19 @@ export const DEPARTMENTS = [
   },
   {
     id: 'bob',
-    name: 'Bob',
+    name: 'Brix AI',
     icon: 'headset',
     color: '#c026d3',
     title: 'Posez la question,',
-    accent: 'Bob lit vos chiffres.',
-    pitch: 'Bob est votre bras droit. Il écrit, relance, répond au téléphone, prépare la journée, et travaille même la nuit.',
+    accent: 'Brix AI lit vos chiffres.',
+    pitch: 'Brix AI est votre bras droit. Il écrit, relance, répond au téléphone, prépare la journée, et travaille même la nuit.',
     features: [
-      { name: 'Assistant Bob', icon: 'message-circle', plan: 'pro', desc: '« Combien me doit Mme Leroy ? » Bob répond avec vos vrais chiffres.' },
+      { name: 'Assistant Brix AI', icon: 'message-circle', plan: 'pro', desc: '« Combien me doit Mme Leroy ? » Brix AI répond avec vos vrais chiffres.' },
       { name: 'Brief du matin', icon: 'sunrise', plan: 'pro', tag: 'new', desc: 'Chaque matin : chantiers du jour, devis à relancer, paiements reçus.' },
-      { name: 'Agent de nuit', icon: 'moon-star', plan: 'equipe', tag: 'only', desc: 'Bob prépare les relances et les devis la nuit. Vous validez en un geste au réveil.' },
-      { name: 'Secrétaire téléphonique', icon: 'phone-incoming', plan: 'equipe', tag: 'new', desc: "Bob répond aux appels manqués, qualifie la demande et prend rendez-vous." },
+      { name: 'Agent de nuit', icon: 'moon-star', plan: 'equipe', tag: 'only', desc: 'Brix AI prépare les relances et les devis la nuit. Vous validez en un geste au réveil.' },
+      { name: 'Secrétaire téléphonique', icon: 'phone-incoming', plan: 'equipe', tag: 'new', desc: "Brix AI répond aux appels manqués, qualifie la demande et prend rendez-vous." },
       { name: 'Dictée dans votre langue', icon: 'languages', plan: 'pro', desc: 'Dictez en portugais, en arabe ou en turc. Le devis sort en français.' },
-      { name: 'Brix AI MCP', icon: 'plug-zap', plan: 'equipe', tag: 'only', desc: 'Interrogez Brix depuis Claude ou ChatGPT, et préparez des brouillons.' },
+      { name: 'Connecteur Brix AI', icon: 'plug-zap', plan: 'equipe', tag: 'only', desc: 'Interrogez Brix depuis Claude ou ChatGPT, et préparez des brouillons.' },
     ],
   },
   {

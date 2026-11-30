@@ -1,6 +1,6 @@
-/* Bob de nuit, version Halo : une grande carte nuit violette, l'aube qui se lève au défilement,
+/* Brix AI de nuit, version Halo : une grande carte nuit violette, l'aube qui se lève au défilement,
    l'horloge et sa barre qui avancent de 23:00 à 07:00, les tâches qui s'empilent.
-   Puis la démo Brix AI MCP : une conversation qui s'écrit toute seule. */
+   Puis la démo le connecteur Brix AI : une conversation qui s'écrit toute seule. */
 import { gsap, ScrollTrigger, reduce, $, $$, ic } from '../core.js';
 
 const LABELS = [[23, 'Fin de journée'], [1, 'Vous dormez'], [5, 'Bientôt le réveil'], [7, 'Bonjour']];
@@ -46,7 +46,7 @@ const CONVO = [
     tool: 'brix · lister_impayes',
     a: 'Trois factures sont en attente, pour 6 820 € au total :',
     t: [['M. Garnier · F-0312', '2 340 €'], ['Mme Lefèvre · F-0315', '3 500 €'], ['SCI Les Tilleuls · F-0309', '980 €']],
-    end: 'Bob a déjà programmé les relances de demain matin.',
+    end: 'Brix AI a déjà programmé les relances de demain matin.',
   },
   {
     q: 'Quel chantier m’a le moins rapporté cette année ?',

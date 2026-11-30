@@ -1,4 +1,4 @@
-/* ===== Page « Bob et l'IA » =====
+/* ===== Page « Brix AI » =====
    Autonome : ne dépend que de base.css et layout.css. Tout est clair, un seul panneau sombre (la nuit). */
 
 /* ---------- Kit commun aux pages produit (hero, CTA, listes, FAQ, appel final) ---------- */
@@ -65,7 +65,7 @@ ol { padding: 0; margin: 0; list-style: none }
 .fin .sub { margin: 20px auto 0; max-width: 46ch }
 .fin .ctas { justify-content: center }
 
-/* ---------- HERO : la journée de Bob ---------- */
+/* ---------- HERO : la journée de Brix AI ---------- */
 .bd { position: relative; width: 100%; max-width: 500px; justify-self: end; padding: 0 0 118px 34px }
 .bd-win { background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px rgba(20, 17, 43, .07), 0 2px 4px rgba(20, 17, 43, .03), 0 40px 90px -36px rgba(52, 22, 110, .35); overflow: hidden }
 .bd-h { display: flex; align-items: center; gap: 11px; padding: 14px 16px; border-bottom: 1px solid var(--line) }
@@ -244,7 +244,7 @@ ol { padding: 0; margin: 0; list-style: none }
 .csteps li.done .cs-n { color: var(--ok) }
 .csteps b { display: block; font-size: 15.5px; font-weight: 600; letter-spacing: -.01em } .csteps span:not(.cs-n) { display: block; color: var(--mute); font-size: 14.5px; margin-top: 2px }
 
-/* ---------- Brix AI MCP ---------- */
+/* ---------- Connecteur Brix AI ---------- */
 .ai-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 30px; margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--line) }
 .ai-row small { font-size: 13px; color: var(--faint) }
 .ai-row span { font-size: 19px; font-weight: 600; letter-spacing: -.035em; color: var(--soft); transition: color .25s }
@@ -397,11 +397,11 @@ ol { padding: 0; margin: 0; list-style: none }
 .seg button { border-radius: 999px }
 .seg-p { border-radius: 999px; box-shadow: 0 1px 2px rgba(60, 30, 120, .08), 0 4px 12px -4px rgba(60, 30, 120, .18) }
 
-/* Bob : la tuile Aube du logo, pas d'étincelles */
+/* Brix AI : la tuile Aube du logo, pas d'étincelles */
 .bob-av { background: var(--dawn-d); color: #fff; border-radius: 10px; padding: 7px; box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .3), 0 4px 12px -4px rgba(190, 50, 220, .55) }
 .bob-av.sm { padding: 4px; border-radius: 7px }
 
-/* ---------- HERO : la fenêtre de Bob en grande carte de verre ---------- */
+/* ---------- HERO : la fenêtre de Brix AI en grande carte de verre ---------- */
 .xh-in { padding-bottom: clamp(48px, 6vw, 80px) }
 .bd { max-width: 540px; padding: 34px 0 120px 40px }
 .bd-halo { position: absolute; inset: -6% -10% 8% 0; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(233, 184, 245, .55), rgba(199, 180, 251, .35) 50%, transparent); filter: blur(30px) }
@@ -514,7 +514,7 @@ ol { padding: 0; margin: 0; list-style: none }
 .csteps li.on .cs-n { background: var(--dawn-d); color: #fff; box-shadow: 0 4px 12px -3px rgba(217, 70, 239, .6) }
 .csteps li.done .cs-n { background: var(--t-g-bg); color: var(--t-g) }
 
-/* ---------- Brix AI MCP : tout en cartes ---------- */
+/* ---------- Connecteur Brix AI : tout en cartes ---------- */
 .ai-row { border-top: 0; padding-top: 0; gap: 8px }
 .ai-row small { margin-right: 6px }
 .ai-row span { font-size: 15px; letter-spacing: -.02em; color: var(--ink-2); height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; background: rgba(255, 255, 255, .7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), 0 6px 18px -10px rgba(60, 30, 120, .22) }

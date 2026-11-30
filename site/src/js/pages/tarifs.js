@@ -8,11 +8,11 @@ import { PLAN_LIST, MCP_ADDON, annualMonthly, simulate } from '../../data/plans.
 
 const ORDER = PLAN_LIST.map((p) => p.id); // start < pro < equipe < entreprise
 const TAG = { new: ['new', 'Nouveau'], only: ['only', 'Exclusif Brix'], soon: ['soon', 'Bientôt'] };
-// une seule exception tarifaire : Brix AI MCP est en option sur Pro (voir plans.js)
-const OPTION = { 'Brix AI MCP': { pro: `${euro(MCP_ADDON)}` } };
+// une seule exception tarifaire : Le connecteur Brix AI est en option sur Pro (voir plans.js)
+const OPTION = { 'Connecteur Brix AI': { pro: `${euro(MCP_ADDON)}` } };
 const OPEN = ['base', 'vendre']; // groupes dépliés à l'arrivée
 const GROUP_ICON = { base: { icon: 'layers' }, entreprise: { icon: 'building-2' } };
-// pas d'étincelles « IA » : Bob prend une main tendue
+// pas d'étincelles « IA » : Brix AI prend une main tendue
 const SWAP = { sparkles: { icon: 'hand-helping' } };
 const ic = (name, cls) => icon(SWAP[name]?.icon || name, cls);
 // pastille de groupe : couleur du département en version pâle

@@ -1,4 +1,4 @@
-/* ===== Page Brix AI MCP : en-tête, outils, assistants, sécurité =====
+/* ===== Page le connecteur Brix AI : en-tête, outils, assistants, sécurité =====
    S'appuie sur page.css (en-tête Halo) et ia.css (démo, étapes, FAQ, fin). */
 .bai-ctas { justify-content: flex-start; margin-top: 30px }
 .bai-re { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; color: var(--mute); font-size: 14px }

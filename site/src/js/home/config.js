@@ -2,7 +2,7 @@
 import { gsap, reduce, $, $$, ic, esc } from '../core.js';
 import { DEPARTMENTS, TRADES, SIZES } from '../../data/departments.js';
 import bmark from '../../../partials/brix-b.svg?raw';
-// Bob prend le logo B plutôt qu'une icône « IA »
+// Brix AI prend le logo B plutôt qu'une icône « IA »
 const dIcon = (d) => (d.icon === 'sparkles' || d.id === 'bob' ? bmark : ic(d.icon));
 
 const TOOLS = {
