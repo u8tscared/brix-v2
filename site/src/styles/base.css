@@ -213,3 +213,4 @@ body { background: var(--paper) }
 .a-logo .name, .ws-logo .name, .pv-logo .name { font-size: 19px }
 .foot-mark span.bxw { height: clamp(80px, 17vw, 215px); background: linear-gradient(180deg, #e3d6fb 0%, #f6d6f4 45%, rgba(255, 228, 206, .4) 100%) }
 @media (max-width: 860px) { .ws-logo .name { display: none } .ws-logo .tile { display: grid !important } }
+.foot .logo .name { background: #fff }
