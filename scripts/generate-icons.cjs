@@ -1,6 +1,7 @@
 /**
  * Génère les icônes et écrans de démarrage de la PWA à partir du logo de l'appli
- * (même dessin que BrandTile dans src/components/brand/Logo.tsx : dégradé Aube, reflet, B blanc à coche).
+ * (même dessin que BrandTile dans src/components/brand/Logo.tsx : dégradé Aube, reflet, B officiel en blanc).
+ * Génère aussi les icônes du site (site/public/logos) et le mot « Brix » en PNG pour les e-mails.
  *
  * Rendu par Chromium via Playwright (pas de dépendance ajoutée au projet) :
  *   NODE_PATH=/chemin/vers/un/node_modules/avec/playwright node scripts/generate-icons.cjs
@@ -13,15 +14,22 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
-const logo = fs.readFileSync(path.join(ROOT, 'src/components/brand/Logo.tsx'), 'utf8');
-const B_PATH = logo.match(/export const B_PATH =\s*'([^']+)'/)[1];
-const B_VIEWBOX = logo.match(/export const B_VIEWBOX = '([^']+)'/)[1];
+// Tracés officiels (logo « Identité Visuelle »), lus dans src/components/brand/paths.ts.
+const brand = fs.readFileSync(path.join(ROOT, 'src/components/brand/paths.ts'), 'utf8');
+const bloc = (nom) => brand.split(`export const ${nom}`)[1].split('];')[0];
+const toPaths = (src, fill) =>
+  [...src.matchAll(/d: '([^']+)'(, evenodd: true)?/g)].map((m) => `<path d="${m[1]}" fill="${fill}"${m[2] ? ' fill-rule="evenodd" clip-rule="evenodd"' : ''}/>`).join('');
+const B_VIEWBOX = brand.match(/export const ICON_VIEWBOX = '([^']+)'/)[1];
+const WORD_VIEWBOX = brand.match(/export const WORD_VIEWBOX = '([^']+)'/)[1];
+const B_SVG = (fill) => toPaths(bloc('ICON_PATHS'), fill);
+const WORD_SVG = (fill) => toPaths(bloc('WORD_PATHS'), fill);
 const PAGE = '#f7f5fc';
 
 /** Tuile Aube (viewBox 100). rx = 24 comme BrandTile ; rx = 0 pour les icônes iOS / masquables (pleines). */
 function tile({ rx = 24, bScale = 1 } = {}) {
-  const w = 44 * bScale;
-  const h = 52 * bScale;
+  // Même placement que BrandTile : B à 56 % de la hauteur, légèrement à gauche.
+  const h = 56 * bScale;
+  const w = h * (1251 / 1466);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
 <defs>
 <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset=".62" stop-color="#d946ef"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
@@ -29,13 +37,13 @@ function tile({ rx = 24, bScale = 1 } = {}) {
 </defs>
 <rect width="100" height="100" rx="${rx}" fill="url(#g)"/>
 <rect width="100" height="100" rx="${rx}" fill="url(#s)"/>
-<svg x="${50 - w / 2}" y="${51 - h / 2}" width="${w}" height="${h}" viewBox="${B_VIEWBOX}"><path fill-rule="evenodd" fill="#fff" d="${B_PATH}"/></svg>
+<svg x="${48.8 - w / 2}" y="${50 - h / 2}" width="${w}" height="${h}" viewBox="${B_VIEWBOX}">${B_SVG('#fff')}</svg>
 </svg>`;
 }
 
 /** Badge Android (barre d'état) : B blanc seul sur fond transparent. */
 function badge() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><svg x="18" y="12" width="64" height="76" viewBox="${B_VIEWBOX}"><path fill-rule="evenodd" fill="#fff" d="${B_PATH}"/></svg></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><svg x="17" y="11" width="66" height="78" viewBox="${B_VIEWBOX}">${B_SVG('#fff')}</svg></svg>`;
 }
 
 const ICONS = [
@@ -53,6 +61,10 @@ const ICONS = [
   // Onglet du navigateur.
   { file: 'public/icons/favicon-32.png', size: 32, svg: tile() },
   { file: 'public/icons/favicon-16.png', size: 16, svg: tile() },
+  // Site vitrine.
+  { file: 'site/public/logos/apple-touch-icon.png', size: 180, svg: tile({ rx: 0 }) },
+  { file: 'site/public/logos/brix-app-icon-192.png', size: 192, svg: tile() },
+  { file: 'site/public/logos/brix-app-icon.png', size: 512, svg: tile({ rx: 0 }) },
   // App Store : 1024 pleine, sans transparence.
   { file: 'docs/brand/app-store-1024.png', size: 1024, svg: tile({ rx: 0 }) },
 ];
@@ -112,6 +124,9 @@ async function main() {
     await shot(i.file, i.size, i.size, `<!doctype html><html><body style="margin:0;background:${transparent ? 'transparent' : '#6d28d9'}">${svg}</body></html>`, { transparent });
   }
   fs.writeFileSync(path.join(ROOT, 'public/favicon.svg'), tile().replace(/\n/g, ''));
+  // Mot « Brix » en PNG (×4) pour les e-mails : les messageries n'affichent pas le SVG.
+  const mot = `<svg xmlns="http://www.w3.org/2000/svg" width="248" height="96" viewBox="${WORD_VIEWBOX}"><defs><linearGradient id="w" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1641" y2="636"><stop offset="0" stop-color="#6d28d9"/><stop offset=".62" stop-color="#d946ef"/><stop offset="1" stop-color="#fb923c"/></linearGradient></defs>${WORD_SVG('url(#w)')}</svg>`;
+  await shot('site/public/logos/brix-wordmark-email.png', 248, 96, `<!doctype html><html><body style="margin:0;background:transparent">${mot}</body></html>`, { transparent: true });
 
   const links = [];
   fs.rmSync(path.join(ROOT, 'public/splash'), { recursive: true, force: true });

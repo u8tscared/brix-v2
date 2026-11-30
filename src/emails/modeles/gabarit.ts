@@ -84,8 +84,7 @@ const BOURRE = '&#8199;&#65279;&#847; '.repeat(60);
 function entete(m: Marque): string {
   if (m.type === 'brix') {
     return `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-<td>${tuileB(30, 9)}</td>
-<td style="padding-left:10px;font-family:${POLICE};font-size:20px;line-height:20px;font-weight:600;letter-spacing:-0.5px;color:${C.ink}" class="bx-ink">Brix</td>
+<td><img src="${LOGO_MOT}" width="62" height="24" alt="Brix" style="display:block;width:62px;height:24px;border:0;font-family:${POLICE};font-size:20px;line-height:24px;font-weight:700;color:#6d28d9"></td>
 </tr></table>`;
   }
   const e = m.emetteur;
@@ -96,6 +95,9 @@ function entete(m: Marque): string {
 <div class="bx-ink2" style="font-size:13px;line-height:18px;color:${C.ink2}">${esc(e.prenom)} ${esc(e.nom)}${e.ville ? ` · ${esc(e.ville)}` : ''}</div>
 </td></tr></table>`;
 }
+
+/** Mot « Brix » officiel (dégradé Aube), servi par le site. Le texte alternatif « Brix » s'affiche si l'image est bloquée. */
+export const LOGO_MOT = 'https://brix-app.fr/logos/brix-wordmark-email.png';
 
 /** Tuile « B » dessinée en cellule : couleur pleine + dégradé quand le client le prend en charge. */
 export function tuileB(taille: number, rayon: number): string {
@@ -108,8 +110,7 @@ function pied(m: Mise): string {
 ${m.aide ? `<div class="bx-ink2" style="font-size:14px;line-height:22px;color:${C.ink2};padding-bottom:22px">${m.aide}</div>` : ''}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="bx-filet" style="border-top:1px solid ${C.filet};padding-top:20px">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-<td valign="middle">${tuileB(18, 5)}</td>
-<td valign="middle" class="bx-ink3" style="padding-left:8px;font-size:12px;line-height:16px;color:${C.ink3}">Envoyé avec <a href="https://brix-app.fr" class="bx-ink3" style="color:${C.ink3};text-decoration:underline">Brix</a>, le logiciel des artisans</td>
+<td valign="middle" class="bx-ink3" style="font-size:12px;line-height:16px;color:${C.ink3}">Envoyé avec <a href="https://brix-app.fr" class="bx-ink3" style="color:${C.ink3};text-decoration:underline">Brix</a>, le logiciel des artisans</td>
 </tr></table>
 ${m.mentions ? `<div class="bx-ink3" style="font-size:11px;line-height:17px;color:${C.ink3};padding-top:10px">${m.mentions}</div>` : ''}
 </td></tr></table>

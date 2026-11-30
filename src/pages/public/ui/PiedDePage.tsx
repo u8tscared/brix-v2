@@ -1,6 +1,6 @@
 import { Lock } from 'lucide-react';
 import type { Company } from '@/lib/types';
-import { BrandTile } from '@/parcours/marque';
+import { BrandLogo } from '@/parcours/marque';
 
 export function PiedDePage({ company }: { company: Company }) {
   return (
@@ -13,8 +13,7 @@ export function PiedDePage({ company }: { company: Company }) {
       <div className="glass mt-4 inline-flex items-center gap-2 rounded-full px-3.5 py-2">
         <Lock className="h-3.5 w-3.5" />
         Lien personnel et sécurisé · propulsé par
-        <BrandTile size={16} />
-        <span className="font-semibold text-ink">Brix</span>
+        <BrandLogo size={17} />
       </div>
     </footer>
   );

@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { ChevronDown, ChevronsUpDown, LayoutDashboard, PanelLeftClose, PanelLeftOpen, Plus, Search, Settings } from 'lucide-react';
-import { BrandTile } from '@/components/brand/Logo';
+import { BrandLogo, BrandTile } from '@/components/brand/Logo';
 import { Avatar, DEPT_TONE, Icon, Kbd, Tip, cn } from '@/components/ui';
 import { useModal } from '@/components/ui/useModal';
 import { usePresence } from '@/components/motion';
@@ -126,8 +126,7 @@ export function Sidebar({ forceCollapsed = false, onExpand, drawer = false, onCl
       <div className={cn('flex min-w-0 flex-1 flex-col rounded-[26px]', drawer ? 'glass-strong !bg-white/[.95] shadow-pop' : 'glass', collapsed ? 'items-center px-2 py-3.5' : 'px-3 py-4')}>
       <div className={cn('flex items-center', collapsed ? 'mb-3 flex-col gap-2' : 'mb-3 justify-between pl-1.5')}>
         <button onClick={() => navigate('/app')} className={cn('flex items-center gap-2', collapsed && 'grid h-11 w-11 place-items-center')} aria-label="Accueil Brix">
-          <BrandTile size={collapsed ? 34 : 28} animated />
-          {!collapsed && <span className="font-display text-[20px] font-bold leading-none tracking-[-0.05em] text-night">Brix</span>}
+          {collapsed ? <BrandTile size={34} animated /> : <BrandLogo size={30} className="my-1" />}
         </button>
         {(drawer || !forceCollapsed || onExpand) && (
           <button

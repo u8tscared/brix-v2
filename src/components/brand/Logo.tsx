@@ -1,25 +1,37 @@
 import { useId } from 'react';
 import { cn } from '@/components/ui/cn';
+import { ICON_PATHS, ICON_VIEWBOX, WORD_PATHS, WORD_RATIO, WORD_VIEWBOX, type BrandPath } from './paths';
 
 /**
- * Logo Brix « B validé » (piste Plein, déclinaison Aube, 17/11/2026).
- * Symbole : B de Geist ExtraBold, la coche découpée laisse voir le fond.
- * Toujours passer par ces composants, ne jamais redessiner le B.
+ * Logo officiel Brix (dossier « Identité Visuelle »), recoloré aux tons Halo le 30/11/2026.
+ * Règle : partout, le mot « Brix » seul (BrandLogo). Le B (contour, deux traits, coche)
+ * ne sert que d'icône d'app : tuile Aube (BrandTile) ou marque seule (BrandSymbol).
+ * Ne jamais redessiner les tracés (src/components/brand/paths.ts), seulement les couleurs.
  */
-export const B_PATH =
-  'M0 710H319.2Q452 710 523.8 661.8Q595.6 613.6 595.6 514.2Q595.6 439.4 549.9 394.9Q504.2 350.4 414.8 343.2L415 342.8Q463.6 338 497.4 319.3Q531.2 300.6 548.4 268.8Q565.6 237 565.6 193.4Q565.6 92.8 493.4 46.4Q421.2 0 287.2 0H0ZM174 289.4V136.8H280.8Q331.4 136.8 361.1 155.1Q390.8 173.4 390.8 213.4Q390.8 251.2 360.4 270.3Q330 289.4 280.8 289.4ZM174 416.5 262.8 505.4 380.9 387.3H491.3L262.8 615.8L174 527Z';
-export const B_VIEWBOX = '0 0 595.6 710';
+export { ICON_VIEWBOX as B_VIEWBOX };
+
+const AUBE = ['#6d28d9', '#d946ef', '#fb923c'];
+
+function Paths({ list, fill }: { list: BrandPath[]; fill: string }) {
+  return (
+    <>
+      {list.map((p, i) => (
+        <path key={i} d={p.d} fill={fill} fillRule={p.evenodd ? 'evenodd' : undefined} clipRule={p.evenodd ? 'evenodd' : undefined} />
+      ))}
+    </>
+  );
+}
 
 /** Le B seul, en aplat (blanc, encre ou violet). */
 export function BrandSymbol({ className, color = 'currentColor' }: { className?: string; color?: string }) {
   return (
-    <svg viewBox={B_VIEWBOX} className={className} aria-hidden>
-      <path fillRule="evenodd" fill={color} d={B_PATH} />
+    <svg viewBox={ICON_VIEWBOX} className={className} aria-hidden>
+      <Paths list={ICON_PATHS} fill={color} />
     </svg>
   );
 }
 
-/** Tuile Aube (icône d'app) : dégradé violet → magenta → pêche, B blanc. */
+/** Tuile Aube (icône d'app) : dégradé violet → magenta → pêche, B officiel en blanc. */
 export function BrandTile({ size = 32, className, animated = false }: { size?: number; className?: string; animated?: boolean }) {
   const id = useId().replace(/:/g, '');
   return (
@@ -33,9 +45,9 @@ export function BrandTile({ size = 32, className, animated = false }: { size?: n
     >
       <defs>
         <linearGradient id={`g${id}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#6d28d9" />
-          <stop offset=".62" stopColor="#d946ef" />
-          <stop offset="1" stopColor="#fb923c" />
+          <stop offset="0" stopColor={AUBE[0]} />
+          <stop offset=".62" stopColor={AUBE[1]} />
+          <stop offset="1" stopColor={AUBE[2]} />
         </linearGradient>
         <linearGradient id={`s${id}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fff" stopOpacity=".28" />
@@ -44,25 +56,52 @@ export function BrandTile({ size = 32, className, animated = false }: { size?: n
       </defs>
       <rect width="100" height="100" rx="24" fill={`url(#g${id})`} />
       <rect width="100" height="100" rx="24" fill={`url(#s${id})`} />
-      <svg x="28" y="25" width="44" height="52" viewBox={B_VIEWBOX}>
-        <path fillRule="evenodd" fill="#fff" d={B_PATH} />
+      {/* B à 56 % de la hauteur, très légèrement décalé à gauche (sa panse droite pèse plus). */}
+      <svg x="24.9" y="22" width="47.8" height="56" viewBox={ICON_VIEWBOX}>
+        <Paths list={ICON_PATHS} fill="#fff" />
       </svg>
     </svg>
   );
 }
 
-/** Tuile + « Brix » en Geist. tone = couleur du nom. */
-export function BrandLogo({ size = 28, className, tone = 'ink', stacked = false }: { size?: number; className?: string; tone?: 'ink' | 'white'; stacked?: boolean }) {
+/**
+ * Le mot « Brix » officiel, seul. size = hauteur des capitales en px.
+ * tone : 'aube' (dégradé, par défaut), 'ink' (encre) ou 'white'.
+ */
+export function BrandLogo({
+  size = 28,
+  className,
+  tone = 'aube',
+}: {
+  size?: number;
+  className?: string;
+  tone?: 'aube' | 'ink' | 'white';
+  /** Ancien paramètre, sans effet : le mot n'est plus accompagné de la tuile. */
+  stacked?: boolean;
+}) {
+  const id = useId().replace(/:/g, '');
+  const h = Math.round(size * 0.78);
+  const fill = tone === 'aube' ? `url(#w${id})` : tone === 'white' ? '#fff' : '#14112b';
   return (
-    <span className={cn('inline-flex select-none items-center', stacked ? 'flex-col gap-2' : 'gap-[0.42em]', className)} style={{ fontSize: size }}>
-      <BrandTile size={size} />
-      <span
-        className={cn('font-display font-bold leading-none', tone === 'white' ? 'text-white' : 'text-[#130f26]')}
-        style={{ fontSize: size * 0.82, letterSpacing: '-0.045em' }}
-      >
-        Brix
-      </span>
-    </span>
+    <svg
+      viewBox={WORD_VIEWBOX}
+      height={h}
+      width={Math.round(h * WORD_RATIO)}
+      className={cn('shrink-0 select-none', className)}
+      role="img"
+      aria-label="Brix"
+    >
+      {tone === 'aube' && (
+        <defs>
+          <linearGradient id={`w${id}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1641" y2="636">
+            <stop offset="0" stopColor={AUBE[0]} />
+            <stop offset=".62" stopColor={AUBE[1]} />
+            <stop offset="1" stopColor={AUBE[2]} />
+          </linearGradient>
+        </defs>
+      )}
+      <Paths list={WORD_PATHS} fill={fill} />
+    </svg>
   );
 }
 

@@ -5,7 +5,7 @@ import '@/modules/fournisseurs/fournisseurs.css';
 import { useMemo } from 'react';
 import { Link2Off, Lock } from 'lucide-react';
 import { useParams } from 'react-router-dom';
-import { BrandLogo, BrandTile } from '@/parcours/marque';
+import { BrandLogo } from '@/parcours/marque';
 import { HaloBackdrop } from '@/components/layout/HaloBackdrop';
 import { useSyncOnglets } from '@/parcours/sync';
 import { useAchats } from '@/modules/fournisseurs/data/store';
@@ -66,7 +66,7 @@ export default function PortailFournisseurPage() {
       <footer className="relative mx-auto flex max-w-[1180px] flex-col items-center gap-2 px-4 pb-[calc(40px+env(safe-area-inset-bottom))] text-center text-[12px] text-ink-3 sm:px-6 lg:flex-row lg:justify-between">
         <span className="inline-flex items-center gap-1.5"><Lock className="h-3 w-3" strokeWidth={2} />Espace sécurisé · lien personnel, ne le transférez pas</span>
         <a href="https://brix-app.fr" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-medium text-ink-2 transition hover:text-ink">
-          Propulsé par <BrandTile size={18} /> Brix
+          Propulsé par <BrandLogo size={18} />
         </a>
       </footer>
     </div>

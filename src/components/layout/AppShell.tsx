@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
-import { BrandTile } from '@/components/brand/Logo';
+import { BrandLogo } from '@/components/brand/Logo';
 import { Avatar, Toaster } from '@/components/ui';
 import { useBrix } from '@/lib/store';
 import { useUI } from '@/lib/ui';
@@ -65,8 +65,8 @@ export default function AppShell() {
         {!isTablet && !fullBleed && (
           <header className="sticky top-0 z-30 pl-[max(10px,var(--safe-l))] pr-[max(10px,var(--safe-r))] pt-safe">
             <div className={`flex h-14 items-center gap-2 rounded-[22px] px-1.5 transition-[background,box-shadow,backdrop-filter,margin] duration-300 ${scrolled ? 'glass mt-1.5 !h-[50px]' : 'mt-0 bg-transparent'}`}>
-              <button onClick={() => navigate('/app')} aria-label="Accueil" className="grid h-11 w-11 place-items-center active:scale-95">
-                <BrandTile size={30} />
+              <button onClick={() => navigate('/app')} aria-label="Accueil" className="grid h-11 place-items-center px-2 active:scale-95">
+                <BrandLogo size={26} />
               </button>
               <span className="min-w-0 flex-1 truncate text-[15px] font-semibold tracking-[-0.025em]">{s.company.name}</span>
               <button onClick={() => ui.set({ palette: true })} className="grid h-11 w-11 place-items-center rounded-full bg-white/80 text-ink-2 shadow-pill active:scale-95" aria-label="Rechercher">

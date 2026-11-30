@@ -146,7 +146,7 @@ export default function Onboarding() {
       <div className="flex min-w-0 flex-col">
         <header className="sticky top-0 z-20 px-3 pt-[calc(10px+env(safe-area-inset-top))] md:px-6">
           <div className="glass mx-auto flex h-[60px] w-full max-w-[640px] items-center gap-4 rounded-[22px] px-4 md:gap-5 md:px-5">
-            <span className="shrink-0 sm:hidden"><BrandLogo size={22} className="[&>span:last-child]:hidden" /></span>
+            <span className="shrink-0 sm:hidden"><BrandLogo size={22} /></span>
             <span className="hidden shrink-0 sm:block"><BrandLogo size={24} /></span>
             <Progress step={step} done={!block} />
             <span className="num shrink-0 text-[12.5px] font-medium text-ink-3">{step + 1}/{STEPS.length}</span>
