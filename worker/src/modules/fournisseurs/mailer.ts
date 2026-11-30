@@ -69,7 +69,7 @@ export function gabaritEmail(opts: {
   const html = `<!doctype html><html lang="fr"><body style="margin:0;background:#f7f5fc;font-family:Inter,Arial,sans-serif">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="100%" style="max-width:560px;background:#fff;border-radius:16px;border:1px solid #e9e5f4" cellpadding="0" cellspacing="0">
-<tr><td style="padding:28px 28px 8px"><div style="font-weight:700;font-size:20px;color:#6d28d9">Brix</div></td></tr>
+<tr><td style="padding:28px 28px 8px"><img src="https://brix-app.fr/logos/brix-wordmark-email.png" width="62" height="24" alt="Brix" style="display:block;border:0;font-weight:700;font-size:20px;color:#6d28d9"></td></tr>
 <tr><td style="padding:8px 28px"><h1 style="margin:0 0 12px;font-size:20px;line-height:1.3;color:#130f26">${escapeHtml(opts.titre)}</h1>
 <p style="margin:0 0 16px;font-size:15px;line-height:1.55;color:#2a2450">${escapeHtml(opts.intro).replace(/\n/g, '<br>')}</p>
 ${rows ? `<table role="presentation" width="100%" style="font-size:14px;margin:0 0 20px" cellpadding="0" cellspacing="0">${rows}</table>` : ''}

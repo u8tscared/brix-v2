@@ -10,7 +10,7 @@ const PRIOS = [
   { id: 'chantiers', name: 'Suivre mes chantiers et ma marge', icon: 'hard-hat', dept: 'chantiers' },
   { id: 'equipe', name: 'Organiser mon équipe', icon: 'users', dept: 'equipe', team: true },
   { id: 'achats', name: 'Commander mon matériel moins cher', icon: 'package', dept: 'achats' },
-  { id: 'bob', name: 'Déléguer l’administratif à Bob', icon: 'headset', dept: 'bob' },
+  { id: 'bob', name: 'Déléguer l’administratif à Brix AI', icon: 'headset', dept: 'bob' },
   { id: 'clients', name: 'Trouver plus de clients', icon: 'globe', dept: 'visibilite' },
   { id: 'conforme', name: 'Être prêt pour la facture électronique', icon: 'shield-check', dept: 'facturer' },
 ];
@@ -21,14 +21,14 @@ const WIDGETS = {
   chantiers: { icon: 'hard-hat', t: 'Marge chantiers', v: '31 %', s: '4 chantiers en cours', bar: 62 },
   equipe: { icon: 'users', t: 'Équipe demain', v: '4 compagnons', s: '2 chantiers, 7 h 30' },
   achats: { icon: 'package', t: 'Demandes de prix', v: '3 réponses', s: '107 € économisés' },
-  bob: { icon: 'headset', t: 'Bob', v: '5 actions', s: 'À valider en un clic' },
+  bob: { icon: 'headset', t: 'Brix AI', v: '5 actions', s: 'À valider en un clic' },
   clients: { icon: 'globe', t: 'Demandes entrantes', v: '2 nouvelles', s: 'Depuis votre site Brix' },
   conforme: { icon: 'shield-check', t: 'Facture électronique', v: 'Prête', s: 'Format conforme', bar: 100 },
 };
 const SIZE_HINT = { solo: 'Auto-entrepreneur ou artisan seul', '2-9': 'Une petite équipe sur le terrain', '10-49': 'Plusieurs équipes, un bureau', '50+': 'Agences, conducteurs de travaux' };
 const PLAN_FOR = { solo: 'pro', '2-9': 'equipe', '10-49': 'equipe', '50+': 'entreprise' };
 const STEPS = 5, MAX_WG = 4;
-// Bob est un assistant de bureau : pas d'étincelles, un casque de standardiste
+// Brix AI est un assistant de bureau : pas d'étincelles, un casque de standardiste
 const dIcon = (d) => (d.icon === 'sparkles' ? 'headset' : d.icon);
 // pastille pâle à la couleur du département
 const dTone = (d) => `style="--dc:${d.color}"`;

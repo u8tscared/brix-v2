@@ -5,7 +5,7 @@ import { pageHero } from '../subpage.js';
 import { DEPARTMENTS, PLANS, FEATURE_COUNT } from '../../data/departments.js';
 
 const ORDER = ['start', 'pro', 'equipe', 'entreprise'];
-// pas d'étincelles « IA » sur le site : Bob, le bras droit, prend une icône de main tendue
+// pas d'étincelles « IA » sur le site : Brix AI, le bras droit, prend une icône de main tendue
 const SWAP = { sparkles: { icon: 'hand-helping' } };
 const ic = (name, cls) => icon(SWAP[name]?.icon || name, cls);
 // pastille du département : sa couleur en version pâle (fond) et foncée (encre)

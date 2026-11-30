@@ -4,7 +4,7 @@ import { HaloBackdrop } from '@/components/layout/HaloBackdrop';
 import { Ring } from '@/components/motion';
 import '@/parcours/parcours.css';
 import { EnTete } from './ui/EnTete';
-import { LogoIcon } from '@/components/brand/Logo';
+import { BrandLogo } from '@/components/brand/Logo';
 import { Avatar, Card, Toaster } from '@/components/ui';
 import { dateLong } from '@/lib/format';
 import { Chat, Review } from '@/modules/visibilite/portal/Chat';
@@ -99,7 +99,7 @@ export default function ClientPortal() {
 
         <footer className="flex flex-col items-center gap-1.5 pb-2 pt-4 text-center text-[11.5px] text-ink-3">
           <span>{d.company.legalName} · SIRET {d.company.siret}</span>
-          <span className="glass mt-2 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2">Espace sécurisé par <LogoIcon className="h-4 w-4" /> <b className="font-semibold text-ink">Brix</b></span>
+          <span className="glass mt-2 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2">Espace sécurisé par <BrandLogo size={17} /></span>
         </footer>
       </main>
       <Toaster />

@@ -1,11 +1,11 @@
-/* Page IA : entrée du hero, la journée de Bob (demande → validation → envoi), sommaire collant,
+/* Page IA : entrée du hero, la journée de Brix AI (demande → validation → envoi), sommaire collant,
    grille des fonctions, nuit qui s'éclaire, interrupteur, bouton copier. */
 import { gsap, ScrollTrigger, reduce, $, $$, ic } from '../core.js';
 import { DEPARTMENTS, PLANS } from '../../data/departments.js';
 
 const TAG = { new: ['new', 'Nouveau'], only: ['only', 'Exclusif Brix'], soon: ['soon', 'Bientôt'] };
 // fonction → section de la page où on la voit en action
-const DEMO = { 'Devis dicté': '#dictee', 'Dictée dans votre langue': '#dictee', 'Agent de nuit': '#nuit', 'Brief du matin': '#nuit', 'Secrétaire téléphonique': '#telephone', 'Brix AI MCP': '#mcp', 'Assistant Bob': '#mcp' };
+const DEMO = { 'Devis dicté': '#dictee', 'Dictée dans votre langue': '#dictee', 'Agent de nuit': '#nuit', 'Brief du matin': '#nuit', 'Secrétaire téléphonique': '#telephone', 'Connecteur Brix AI': '#mcp', 'Assistant Brix AI': '#mcp' };
 
 /* Entrée commune des heros produit : lignes du titre, puis texte, puis illustration. */
 export function heroIntro() {
@@ -17,7 +17,7 @@ export function heroIntro() {
   return tl;
 }
 
-/* Hero : la liste du jour se remplit, Bob demande, le curseur valide, la relance part. En boucle. */
+/* Hero : la liste du jour se remplit, Brix AI demande, le curseur valide, la relance part. En boucle. */
 export function heroBob(intro) {
   const bd = $('.bd');
   if (!bd) return;
@@ -126,18 +126,19 @@ export function bobSwitch() {
     const on = sw.getAttribute('aria-checked') !== 'true';
     sw.setAttribute('aria-checked', on);
     hist.classList.toggle('off', !on);
-    lab.textContent = on ? 'Bob activé' : 'Bob en pause';
+    lab.textContent = on ? 'Brix AI activé' : 'Brix AI en pause';
   });
   if (!reduce) gsap.from($$('.hist-l li', hist), { x: 16, opacity: 0, duration: 0.6, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: hist, start: 'top 78%', once: true } });
 }
 
 /* Étape 2 du MCP : le bouton « Copier » répond (démonstration, rien n'est copié). */
-export function copyDemo() {
-  const b = $('[data-copy]');
+export function copyDemo(root = document) {
+  const b = $('[data-copy]', root);
   if (!b) return;
   let tm;
   b.addEventListener('click', () => {
     clearTimeout(tm);
+    if (b.dataset.copy && navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).catch(() => {});
     b.classList.add('done');
     b.innerHTML = `${ic('check')}<span>Copié</span>`;
     if (!reduce) gsap.fromTo(b, { scale: 0.92 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' });
