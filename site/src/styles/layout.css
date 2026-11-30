@@ -1,0 +1,115 @@
+/* ---------- NAV Halo : pilule de verre qui flotte en haut de page ---------- */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; color: var(--ink); padding-top: calc(env(safe-area-inset-top, 0px) + 12px); pointer-events: none }
+.nav > .navbar { pointer-events: auto }
+.navbar { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 20px; max-width: 1240px; margin: 0 auto; width: calc(100% - 2 * max(16px, env(safe-area-inset-left, 0px))); padding: 0 8px 0 18px; border-radius: 22px; background: rgba(255, 255, 255, .62); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85), 0 1px 2px rgba(60, 30, 120, .05), 0 10px 30px -14px rgba(60, 30, 120, .18); transition: background .35s var(--ease), box-shadow .35s, transform .5s var(--ease) }
+.nav.over .navbar { background: rgba(255, 255, 255, .8); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), 0 1px 2px rgba(60, 30, 120, .06), 0 16px 40px -16px rgba(60, 30, 120, .26) }
+.nav.hide .navbar { transform: translateY(calc(-100% - 20px)) }
+.nav::after { display: none }
+.menu { display: flex; align-items: center; gap: 2px; font-size: 14.5px; font-weight: 500; position: relative }
+.mi { display: inline-flex; align-items: center; gap: 5px; height: 38px; padding: 0 14px; border-radius: 999px; color: var(--mute); transition: color .2s, background .25s, box-shadow .25s; letter-spacing: -.01em }
+.mi:hover, .dd.on .mi { color: var(--ink); background: rgba(255, 255, 255, .7) }
+.mi[aria-current="page"] { color: var(--ink); background: #fff; box-shadow: 0 1px 2px rgba(60, 30, 120, .08), 0 4px 12px -4px rgba(60, 30, 120, .16) }
+.mi .chev { width: 15px; height: 15px; transition: transform .3s var(--ease) }
+.dd.on .chev { transform: rotate(180deg) }
+.navr { display: flex; align-items: center; gap: 6px }
+.navr .login { font-weight: 500; font-size: 14.5px; height: 38px; display: inline-flex; align-items: center; padding: 0 14px; color: var(--mute); border-radius: 999px; transition: color .2s, background .2s }
+.navr .login:hover { color: var(--ink); background: rgba(255, 255, 255, .7) }
+.navr .btn.sm { height: 42px; padding: 0 18px }
+
+/* méga-menu */
+.dd { position: relative }
+.mega { position: absolute; left: 50%; top: calc(100% + 10px); width: min(820px, calc(100vw - 40px)); transform: translate(-34%, 6px) scale(.985); transform-origin: 30% 0; opacity: 0; visibility: hidden; transition: opacity .2s var(--ease), transform .3s var(--ease), visibility 0s .3s; color: var(--ink) }
+.mega::before { content: ""; position: absolute; inset: -14px 0 auto; height: 14px }
+.dd.on .mega { opacity: 1; visibility: visible; transform: translate(-34%, 0) scale(1); transition-delay: 0s }
+.mega-in { display: grid; grid-template-columns: 1fr 240px; gap: 6px; background: rgba(255, 255, 255, .92); backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6); border-radius: 24px; padding: 10px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), 0 40px 80px -30px rgba(60, 30, 120, .35) }
+.mega-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 }
+.mega-grid a { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; padding: 10px 12px; border-radius: 16px; transition: background .2s, transform .3s var(--ease) }
+.mega-grid a:hover { background: var(--paper-2); transform: translateX(2px) }
+
+.mega-grid .ic { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; transition: color .2s }
+.mega-grid .ic .i { width: 17px; height: 17px }
+.mega-grid b { display: block; font-size: 14px; font-weight: 550; letter-spacing: -.01em }
+.mega-grid small { display: block; font-size: 12.5px; color: var(--faint); line-height: 1.4; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden }
+.mega-side { display: flex; flex-direction: column; gap: 8px; justify-content: flex-end; padding: 20px; border-radius: 18px; background: radial-gradient(90% 70% at 100% 0%, #fde7f6 0%, transparent 70%), radial-gradient(90% 80% at 0% 100%, #ece6fd 0%, transparent 70%), var(--paper-2); box-shadow: inset 0 0 0 1px var(--line) }
+.mega-side .badge { align-self: flex-start }
+.mega-side b { font-size: 18px; line-height: 1.15; letter-spacing: -.03em; font-weight: 600 }
+.mega-side > span:not(.badge):not(.link) { font-size: 13.5px; color: var(--mute); line-height: 1.5 }
+.mega-side .link { align-self: flex-start; font-size: 14px }
+
+/* burger + tiroir mobile */
+.burger { display: none; width: 40px; height: 40px; border-radius: 10px; position: relative }
+.burger span { position: absolute; left: 11px; right: 11px; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform .35s var(--ease), top .35s var(--ease) }
+.burger span:first-child { top: 16px } .burger span:last-child { top: 23px }
+.nav.open .burger span:first-child { top: 19.5px; transform: rotate(45deg) }
+.nav.open .burger span:last-child { top: 19.5px; transform: rotate(-45deg) }
+.nav.open .navbar { background: #fff }
+.drawer { position: fixed; height: calc(100dvh - var(--nav-h) - env(safe-area-inset-top, 0px)); inset: calc(var(--nav-h) + env(safe-area-inset-top, 0px)) 0 0; background: rgba(248, 246, 253, .97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); pointer-events: auto; color: var(--ink); overflow-y: auto; overscroll-behavior: contain }
+.drawer-in { padding: 14px max(20px, env(safe-area-inset-left, 0px)) calc(30px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 16px; max-width: 640px; margin: 0 auto }
+.dr-t { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); font-family: var(--mono) }
+.dr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
+.dr-grid a { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 16px; background: #fff; box-shadow: var(--sh-2); font-weight: 500; font-size: 14px; line-height: 1.2 }
+.dr-grid .ic { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; flex: none }
+.dr-grid .ic .i { width: 16px; height: 16px }
+.dr-links { display: flex; flex-direction: column }
+.dr-links a { padding: 14px 2px; border-bottom: 1px solid var(--line); font-weight: 550; font-size: 20px; letter-spacing: -.03em }
+
+/* ---------- PIED DE PAGE : panneau nuit, lueur Aube, quatre colonnes ---------- */
+.foot { position: relative; isolation: isolate; overflow: clip; padding-block: clamp(56px, 6vw, 84px) calc(30px + env(safe-area-inset-bottom, 0px)); background: #110e24; color: rgba(255, 255, 255, .72); border-radius: clamp(28px, 3vw, 44px) clamp(28px, 3vw, 44px) 0 0 }
+.foot-aura { position: absolute; inset: 0; z-index: -1; pointer-events: none }
+.foot-aura i { position: absolute; border-radius: 50%; filter: blur(90px) }
+.foot-aura i:nth-child(1) { width: 720px; height: 420px; left: -180px; top: -220px; background: rgba(109, 40, 217, .5) }
+.foot-aura i:nth-child(2) { width: 640px; height: 380px; right: -160px; top: -200px; background: radial-gradient(closest-side, rgba(217, 70, 239, .34), rgba(251, 146, 60, .16) 70%, transparent) }
+.ft-top { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 80px); align-items: center }
+.foot .logo { color: #fff }
+.foot .logo .tile { width: 34px; height: 34px } .foot .logo .name { font-size: 25px }
+.ft-brand p { margin-top: 18px; font-size: 16px; line-height: 1.6; max-width: 36ch; text-wrap: pretty }
+.ft-mail { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 10px; color: #fff; font-weight: 500; font-size: 15px }
+.ft-mail .i { width: 17px; height: 17px; color: #e9a8fb }
+.ft-mail:hover { text-decoration: underline; text-underline-offset: 4px }
+.ft-app { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: clamp(18px, 2vw, 24px); border-radius: var(--r-xl); background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .08); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px) }
+.ft-app-ic { width: 56px; height: 56px; border-radius: 29%; display: grid; place-items: center; background: linear-gradient(135deg, #6d28d9 0%, #d946ef 62%, #fb923c 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 14px 28px -12px rgba(217, 70, 239, .8) }
+.ft-app-ic svg { width: 46%; height: auto; fill: #fff }
+.ft-app-tx b { display: block; color: #fff; font-family: var(--display); font-size: 19px; font-weight: 620; letter-spacing: -.03em }
+.ft-app-tx span { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.5 }
+.ft-app .btn { background: #fff; color: var(--ink); box-shadow: none; height: 46px; padding: 0 20px }
+.ft-app .btn:hover { background: #f1ecfb }
+.ft-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: clamp(44px, 5vw, 68px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid rgba(255, 255, 255, .1) }
+.fh { font-size: 12px; text-transform: uppercase; letter-spacing: .09em; color: rgba(255, 255, 255, .45); margin: 0 0 10px; font-weight: 500; font-family: var(--mono) }
+.ft-cols a { display: flex; align-items: center; min-height: 38px; font-size: 15px; color: rgba(255, 255, 255, .78); transition: color .2s, transform .3s var(--ease) }
+.ft-cols a:hover { color: #fff; transform: translateX(2px) }
+.ft-bot { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-top: clamp(36px, 4vw, 56px); padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 13.5px; color: rgba(255, 255, 255, .5) }
+.foot :focus-visible { outline-color: #e9a8fb }
+@media (pointer: coarse) { .ft-cols a { min-height: 44px } }
+@media (max-width: 900px) {
+  .ft-top { grid-template-columns: minmax(0, 1fr) }
+  .ft-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 20px }
+}
+@media (max-width: 560px) {
+  .ft-app { grid-template-columns: 48px minmax(0, 1fr) }
+  .ft-app-ic { width: 48px; height: 48px }
+  .ft-app .btn { grid-column: 1 / -1; width: 100% }
+}
+
+@media (max-width: 1100px) {
+  .menu, .navr .login { display: none }
+  .burger { display: block }
+}
+@media (max-width: 520px) {
+  .navr .btn { display: none }
+  .dr-grid { grid-template-columns: 1fr }
+}
+
+/* Écrans tactiles : liens et boutons d'au moins 44 px de haut, sans changer le dessin */
+@media (pointer: coarse) {
+  a.link, button.link { min-height: 44px; border-bottom: 0; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 5px }
+  .logo { min-height: 44px; display: inline-flex; align-items: center }
+}
+
+/* Bouton d'essai collé en bas, téléphones seulement */
+.mcta { display: none }
+@media (max-width: 520px) {
+  .mcta { display: flex; justify-content: center; position: fixed; z-index: 40; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); min-height: 52px; transform: translateY(140%); opacity: 0; transition: transform .5s var(--ease), opacity .3s; pointer-events: none }
+  .mcta.on { transform: none; opacity: 1; pointer-events: auto }
+}
+@media (prefers-reduced-motion: reduce) { .mcta { transition: none } }
+.ft-mail { white-space: nowrap }
